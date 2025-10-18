@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комбінаторика | Леся Казінова</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/chapters.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <a href="../index.html" class="home-link">
+                    <div class="logo">М</div>
+                </a>
+                <div class="school-info">
+                    <h1>Комбінаторика</h1>
+                    <p class="subtitle">Розділ 6 | Леся Казінова</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html" class="nav-link">← На головну</a>
+                <a href="5-geometry-triangles.html" class="nav-link">← Попередній</a>
+                <a href="#" class="nav-link">Наступний →</a>
+            </nav>
+        </header>
+
+        <div class="chapter-nav">
+            <div class="chapter-actions">
+                <a href="5-geometry-triangles.html" class="nav-button prev">← Попередній</a>
+                <a href="#" class="nav-button next primary">Наступний →</a>
+            </div>
+        </div>
+
+        <main class="chapter-content">
+            <!-- ЗАМІНИТИ весь розділ теорії в 6-combinatorics.html на цей код -->
+
+<!-- ТЕОРІЯ -->
+<section id="theory" class="content-section section-theory">
+    <h2 class="section-title">📚 Теорія: Комбінаторика</h2>
+    
+    <h3>6.1. Що таке комбінаторика? 🤔</h3>
+    <div class="definition-box">
+        <strong>Комбінаторика</strong> — це розділ математики, який вчить нас рахувати, скількома способами можна щось вибрати, скласти або розташувати.
+        
+        <div class="real-life-example">
+            <div class="example-icon">🍕</div>
+            <div class="example-content">
+                <strong>Приклад з життя:</strong><br>
+                Ти йдеш у кафе. У меню є 3 види піци, 2 види напоїв і 4 види десертів. Комбінаторика допоможе порахувати, скільки різних комплексних обідів ти можеш замовити!
+            </div>
+        </div>
+    </div>
+
+    <h3>6.2. Факторіал - наш головний помічник! 🔢</h3>
+    <div class="definition-box">
+        <div class="math-formula">n! = 1 × 2 × 3 × ... × n</div>
+        
+        <div class="simple-explanation">
+            <strong>Простою мовою:</strong> Факторіал — це коли ми перемножуємо всі числа від 1 до n.
+        </div>
+
+        <div class="step-by-step">
+            <strong>Покрокові приклади:</strong>
+            <div class="step">0! = 1 <span class="step-note">(так договорилися математики!)</span></div>
+            <div class="step">1! = 1</div>
+            <div class="step">2! = 1 × 2 = 2</div>
+            <div class="step">3! = 1 × 2 × 3 = 6</div>
+            <div class="step">4! = 1 × 2 × 3 × 4 = 24</div>
+            <div class="step">5! = 1 × 2 × 3 × 4 × 5 = 120</div>
+        </div>
+
+        <div class="real-life-example">
+            <div class="example-icon">👥</div>
+            <div class="example-content">
+                <strong>Де це використовується?</strong><br>
+                Уявіть, що у вас є 4 друзі, і ви хочете сфотографуватися в різних порядках. Факторіал 4! = 24 покаже, скільки різних фотографій ви можете зробити!
+            </div>
+        </div>
+    </div>
+
+    <h3>6.3. Три головні герої комбінаторики 🦸‍♂️🦸‍♀️🦸</h3>
+    
+    <div class="combinatorics-types">
+        <div class="combinatorics-item">
+            <div class="combinatorics-icon">🔢</div>
+            <strong>Перестановки</strong>
+            <p>"Всі беруть участь, порядок важливий!"</p>
+            <div class="formula-small">Pₙ = n!</div>
+        </div>
+        <div class="combinatorics-item">
+            <div class="combinatorics-icon">📋</div>
+            <strong>Розміщення</strong>
+            <p>"Вибираємо частину, порядок важливий!"</p>
+            <div class="formula-small">Aₖⁿ = n!/(n-k)!</div>
+        </div>
+        <div class="combinatorics-item">
+            <div class="combinatorics-icon">🎯</div>
+            <strong>Комбінації</strong>
+            <p>"Вибираємо частину, порядок НЕ важливий!"</p>
+            <div class="formula-small">Cₖⁿ = n!/[k!(n-k)!]</div>
+        </div>
+    </div>
+
+    <h3>6.4. Перестановки - коли важливо хто за ким 🎭</h3>
+    <div class="definition-box">
+        <strong>Перестановки</strong> використовуються, коли ми розташовуємо ВСІ об'єкти, і порядок їх розташування важливий.
+        
+        <div class="math-formula">Pₙ = n!</div>
+
+        <div class="analogy">
+            <strong>Аналогія:</strong> Уявіть, що ви роздаєте квитки в кіно 5 друзям. Перестановки покажуть, скількома способами вони можуть сісти в ряду!
+        </div>
+
+        <div class="example-with-solution">
+            <strong>Задача:</strong> Скількома способами можна розставити на полиці 3 книги?<br>
+            <strong>Розв'язок:</strong> P₃ = 3! = 1 × 2 × 3 = 6 способів<br>
+            <strong>Перевірка:</strong> Книги A, B, C можна розставити так: ABC, ACB, BAC, BCA, CAB, CBA
+        </div>
+    </div>
+
+    <h3>6.5. Розміщення - коли вибираємо команду 🏆</h3>
+    <div class="definition-box">
+        <strong>Розміщення</strong> використовуються, коли ми вибираємо ЧАСТИНУ об'єктів, і порядок вибору важливий.
+        
+        <div class="math-formula">Aₖⁿ = n!/(n-k)!</div>
+
+        <div class="analogy">
+            <strong>Аналогія:</strong> У класі 10 учнів. Треба обрати старосту та його заступника. Розміщення покажуть, скільки є варіантів пар "староста-заступник"!
+        </div>
+
+        <div class="example-with-solution">
+            <strong>Задача:</strong> Скількома способами можна роздати 3 призові місця (1, 2, 3) серед 5 спортсменів?<br>
+            <strong>Розв'язок:</strong> A₃⁵ = 5!/(5-3)! = 5!/2! = (5×4×3×2×1)/(2×1) = 5×4×3 = 60 способів
+        </div>
+    </div>
+
+    <h3>6.6. Комбінації - коли порядок не має значення 🤝</h3>
+    <div class="definition-box">
+        <strong>Комбінації</strong> використовуються, коли ми вибираємо ЧАСТИНУ об'єктів, і порядок вибору НЕ важливий.
+        
+        <div class="math-formula">Cₖⁿ = n!/[k!(n-k)!]</div>
+
+        <div class="analogy">
+            <strong>Аналогія:</strong> У вас є 8 цукерок різних смаків. Ви хочете вибрати 3 цукерки для друга. Комбінації покажуть, скільки різних наборів цукерок ви можете подарувати!
+        </div>
+
+        <div class="example-with-solution">
+            <strong>Задача:</strong> Скількома способами можна вибрати 2 книги з 5 для читання на вихідних?<br>
+            <strong>Розв'язок:</strong> C₂⁵ = 5!/(2! × 3!) = (5×4×3×2×1)/((2×1)×(3×2×1)) = (5×4)/(2×1) = 10 способів
+        </div>
+    </div>
+
+    <h3>6.7. Як вибрати потрібну формулу? 🧭</h3>
+    <div class="definition-box">
+        <div class="decision-tree">
+            <div class="question">Усі об'єкти використовуються?</div>
+            <div class="answers">
+                <div class="answer yes">✅ ТАК → <strong>Перестановки</strong> Pₙ = n!</div>
+                <div class="answer no">❌ НІ → Порядок важливий?</div>
+            </div>
+            <div class="sub-answers">
+                <div class="answer yes">✅ ТАК → <strong>Розміщення</strong> Aₖⁿ = n!/(n-k)!</div>
+                <div class="answer no">❌ НІ → <strong>Комбінації</strong> Cₖⁿ = n!/[k!(n-k)!]</div>
+            </div>
+        </div>
+
+        <div class="quick-tips">
+            <strong>Шпаргалка:</strong>
+            <div class="tip">📌 <strong>Перестановки</strong> — "хто за ким стоїть"</div>
+            <div class="tip">📌 <strong>Розміщення</strong> — "хто на якому місці"</div>
+            <div class="tip">📌 <strong>Комбінації</strong> — "хто в команді"</div>
+        </div>
+    </div>
+
+    <h3>6.8. Цікаві властивості комбінацій 🎪</h3>
+    <div class="definition-box">
+        <div class="property">
+            <div class="math-formula">Cₖⁿ = Cⁿ⁻ₖⁿ</div>
+            <div class="explanation">Вибрати k об'єктів з n — це те саме, що залишити (n-k) об'єктів!</div>
+        </div>
+
+        <div class="property">
+            <div class="math-formula">Cₖⁿ = Cₖⁿ⁻¹ + Cₖ₋₁ⁿ⁻¹</div>
+            <div class="explanation">Це правило додавання — основа трикутника Паскаля!</div>
+        </div>
+
+        <div class="property">
+            <div class="math-formula">C₀ⁿ + C₁ⁿ + ... + Cₙⁿ = 2ⁿ</div>
+            <div class="explanation">Усього підмножин у множини з n елементів — 2ⁿ!</div>
+        </div>
+
+        <div class="real-life-example">
+            <div class="example-icon">🍫</div>
+            <div class="example-content">
+                <strong>Приклад:</strong> У вас є 5 різних шоколадок. C₂⁵ = 10 покаже, скільки пар шоколадок можна скласти, а C₃⁵ = C₂⁵ = 10 — що вибрати 3 шоколадки це те саме, що залишити 2!
+            </div>
+        </div>
+    </div>
+</section>
+
+                <h3>6.4. Властивості комбінацій</h3>
+                <div class="definition-box">
+                    <div class="math-formula">Cₖⁿ = Cⁿ⁻ₖⁿ</div>
+                    <div class="math-formula">Cₖⁿ = Cₖⁿ⁻¹ + Cₖ₋₁ⁿ⁻¹</div>
+                    <div class="math-formula">C₀ⁿ + C₁ⁿ + ... + Cₙⁿ = 2ⁿ</div>
+                </div>
+            </section>
+
+            <!-- ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР -->
+            <section id="interactive" class="content-section">
+                <h2 class="section-title">🧮 Інтерактивний калькулятор</h2>
+                
+                <div class="calculator-box">
+                    <div class="graph-controls">
+                        <span>Тип:</span>
+                        <select id="combinatoricsType" onchange="updateCombinatoricsCalculator()">
+                            <option value="factorial">Факторіал</option>
+                            <option value="permutation">Перестановки</option>
+                            <option value="arrangement">Розміщення</option>
+                            <option value="combination">Комбінації</option>
+                        </select>
+                        
+                        <span id="nLabel">n:</span>
+                        <input type="number" id="combinatoricsN" value="5" min="0" max="20" oninput="calculateCombinatorics()">
+                        
+                        <span id="kLabel" style="display:none">k:</span>
+                        <input type="number" id="combinatoricsK" value="3" min="0" max="20" oninput="calculateCombinatorics()" style="display:none">
+                        
+                        <button onclick="calculateCombinatorics()">Обчислити</button>
+                    </div>
+                    <div class="calculator-result" id="combinatoricsResult">
+                        Оберіть тип та параметри
+                    </div>
+                </div>
+
+                <div class="definition-box">
+                    <div id="combinatoricsExplanation">
+                        <!-- Тут будуть пояснення -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИКЛАДИ -->
+            <section id="examples" class="content-section section-examples">
+                <h2 class="section-title">🔍 Приклади розв'язування</h2>
+
+                <div class="example">
+                    <div class="example-title">Приклад 1: Перестановки</div>
+                    <strong>Задача:</strong> Скількома способами можна розсадити 4 учнів на 4 місцях?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    P₄ = 4! = 1 × 2 × 3 × 4 = 24<br>
+                    <strong>Відповідь:</strong> 24 способи
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 2: Розміщення</div>
+                    <strong>Задача:</strong> Скількома способами можна вибрати старосту та заступника з 10 учнів?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    A₂¹⁰ = 10!/(10-2)! = 10!/8! = 10 × 9 = 90<br>
+                    <strong>Відповідь:</strong> 90 способів
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 3: Комбінації</div>
+                    <strong>Задача:</strong> Скількома способами можна вибрати 3 книги з 8 доступних?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    C₃⁸ = 8!/(3! × 5!) = (8×7×6)/(3×2×1) = 56<br>
+                    <strong>Відповідь:</strong> 56 способів
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 4: Комбінації з повтореннями</div>
+                    <strong>Задача:</strong> Скільки різних наборів по 3 кульки можна скласти з 5 кольорів?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    C̄₃⁵ = C₃⁵⁺³⁻¹ = C₃⁷ = 7!/(3! × 4!) = 35<br>
+                    <strong>Відповідь:</strong> 35 наборів
+                </div>
+            </section>
+
+            <!-- ЗАВДАННЯ НА УРОЦІ -->
+            <section id="class-work" class="content-section section-practice">
+                <h2 class="section-title">✏️ Завдання на уроці</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.1:</div>
+                    Обчисліть: 6!
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.2:</div>
+                    Обчисліть: 8!/6!
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.1:</div>
+                    Скільки різних п'ятицифрових чисел можна скласти з цифр 1,2,3,4,5 без повторень?
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.2:</div>
+                    Скількома способами можна вибрати 2 червоні та 3 сині кульки з коробки, де є 5 червоних і 6 синіх?
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.1:</div>
+                    Скільки діагоналей у опуклому восьмикутнику?
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.2:</div>
+                    Скільки різних слів можна скласти з літер слова "МАТЕМАТИКА"?
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">4.1:</div>
+                    Доведіть, що Cₖⁿ = Cⁿ⁻ₖⁿ
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+            </section>
+
+            <!-- ДОМАШНЄ ЗАВДАННЯ -->
+            <section id="homework" class="content-section section-homework">
+                <h2 class="section-title">🏠 Домашнє завдання</h2>
+
+                <div class="homework-exercise" onclick="toggleSolution(1)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">1:</div>
+                        <div class="exercise-text">Обчисліть: C₄⁷ + C₅⁷</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution1">
+                        <strong>Розв'язок:</strong><br>
+                        C₄⁷ = 7!/(4! × 3!) = (7×6×5)/(3×2×1) = 35<br>
+                        C₅⁷ = 7!/(5! × 2!) = (7×6)/(2×1) = 21<br>
+                        C₄⁷ + C₅⁷ = 35 + 21 = 56<br>
+                        <strong>Відповідь:</strong> 56
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(2)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">2:</div>
+                        <div class="exercise-text">Скільки різних шифрів можна скласти з 4 цифр, якщо цифри не повторюються?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution2">
+                        <strong>Розв'язок:</strong><br>
+                        Це розміщення 4 цифр з 10 доступних:<br>
+                        A₄¹⁰ = 10!/(10-4)! = 10!/6! = 10×9×8×7 = 5040<br>
+                        <strong>Відповідь:</strong> 5040 шифрів
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(3)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">3:</div>
+                        <div class="exercise-text">Скільки різних комітетів з 3 осіб можна утворити з 10 чоловіків і 5 жінок, якщо в комітеті має бути 2 чоловіки і 1 жінка?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution3">
+                        <strong>Розв'язок:</strong><br>
+                        Вибираємо 2 чоловіків з 10: C₂¹⁰ = 10!/(2! × 8!) = 45<br>
+                        Вибираємо 1 жінку з 5: C₁⁵ = 5<br>
+                        За правилом добутку: 45 × 5 = 225<br>
+                        <strong>Відповідь:</strong> 225 комітетів
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(4)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">4:</div>
+                        <div class="exercise-text">Скільки різних способів можна розподілити 5 різних подарунків між 3 дітьми?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution4">
+                        <strong>Розв'язок:</strong><br>
+                        Кожен подарунок можна віддати будь-якій дитині:<br>
+                        Для першого подарунка: 3 варіанти<br>
+                        Для другого: 3 варіанти<br>
+                        ...<br>
+                        Для п'ятого: 3 варіанти<br>
+                        За правилом добутку: 3 × 3 × 3 × 3 × 3 = 3⁵ = 243<br>
+                        <strong>Відповідь:</strong> 243 способи
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(5)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">5:</div>
+                        <div class="exercise-text">Скільки існує способів розсадити 5 хлопчиків і 5 дівчаток так, щоб вони сиділи через одного?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution5">
+                        <strong>Розв'язок:</strong><br>
+                        1. Розсадимо хлопчиків: 5! = 120 способів<br>
+                        2. Розсадимо дівчаток: 5! = 120 способів<br>
+                        3. Виберемо, хто сидить першим: 2 варіанти (хлопчик/дівчинка)<br>
+                        Загалом: 120 × 120 × 2 = 28800<br>
+                        <strong>Відповідь:</strong> 28800 способів
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВІДПОВІДІ ДЛЯ УРОКУ -->
+            <section id="answers" class="content-section section-answers">
+                <h2 class="section-title">📋 Відповіді для роботи на уроці</h2>
+
+                <div class="answer-box">
+                    <strong>1.1:</strong> 720<br>
+                    <strong>1.2:</strong> 56<br>
+                    <strong>2.1:</strong> 120<br>
+                    <strong>2.2:</strong> 150<br>
+                    <strong>3.1:</strong> 20<br>
+                    <strong>3.2:</strong> 151200<br>
+                    <strong>4.1:</strong> Доведено за формулою комбінацій
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">М</div>
+                    <div class="footer-info">
+                        <h4>Онлайн школа математики</h4>
+                        <p>Леся Казінова</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button id="backToTop" class="back-to-top-btn">
+        ↑
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Інтерактивний калькулятор комбінаторики
+        function updateCombinatoricsCalculator() {
+            const type = document.getElementById('combinatoricsType').value;
+            const kLabel = document.getElementById('kLabel');
+            const kInput = document.getElementById('combinatoricsK');
+            
+            if (type === 'factorial') {
+                kLabel.style.display = 'none';
+                kInput.style.display = 'none';
+            } else {
+                kLabel.style.display = 'inline';
+                kInput.style.display = 'inline';
+            }
+            
+            calculateCombinatorics();
+        }
+
+        function calculateCombinatorics() {
+            const type = document.getElementById('combinatoricsType').value;
+            const n = parseInt(document.getElementById('combinatoricsN').value) || 0;
+            const k = parseInt(document.getElementById('combinatoricsK').value) || 0;
+            
+            if (n < 0 || k < 0 || (type !== 'factorial' && k > n)) {
+                document.getElementById('combinatoricsResult').innerHTML = 
+                    '<strong style="color: var(--accent-color);">Помилка: некоректні параметри</strong>';
+                return;
+            }
+
+            let result = '';
+            let explanation = '';
+
+            if (type === 'factorial') {
+                const factorial = calculateFactorial(n);
+                result = `<strong>${n}! = ${factorial}</strong>`;
+                explanation = `Факторіал числа ${n} — це добуток всіх натуральних чисел від 1 до ${n}.`;
+            } else if (type === 'permutation') {
+                const permutation = calculateFactorial(n);
+                result = `<strong>P${n} = ${permutation}</strong>`;
+                explanation = `Перестановки з ${n} елементів — це кількість способів упорядкувати всі ${n} елементів.`;
+            } else if (type === 'arrangement') {
+                const arrangement = calculateFactorial(n) / calculateFactorial(n - k);
+                result = `<strong>A${k}${n} = ${arrangement}</strong>`;
+                explanation = `Розміщення з ${n} по ${k} — це кількість способів вибрати та впорядкувати ${k} елементів з ${n}.`;
+            } else if (type === 'combination') {
+                const combination = calculateFactorial(n) / (calculateFactorial(k) * calculateFactorial(n - k));
+                result = `<strong>C${k}${n} = ${combination}</strong>`;
+                explanation = `Комбінації з ${n} по ${k} — це кількість способів вибрати ${k} елементів з ${n} без урахування порядку.`;
+            }
+
+            document.getElementById('combinatoricsResult').innerHTML = result;
+            document.getElementById('combinatoricsExplanation').innerHTML = explanation;
+        }
+
+        function calculateFactorial(n) {
+            if (n < 0) return NaN;
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+
+        // Функція для розгортання/згортання розв'язків
+        function toggleSolution(number) {
+            const solution = document.getElementById('solution' + number);
+            const toggle = event.currentTarget.querySelector('.exercise-toggle');
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                toggle.textContent = '▼';
+            } else {
+                solution.style.display = 'block';
+                toggle.textContent = '▲';
+            }
+        }
+
+        // Ініціалізація
+        document.addEventListener('DOMContentLoaded', function() {
+            // Сховати всі розв'язки
+            for (let i = 1; i <= 5; i++) {
+                const solution = document.getElementById('solution' + i);
+                if (solution) {
+                    solution.style.display = 'none';
+                }
+            }
+            
+            // Ініціалізувати калькулятор
+            calculateCombinatorics();
+            
+            // Кнопка "Наверх"
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+            
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+            
+            backToTopBtn.addEventListener('click', scrollToTop);
+            window.addEventListener('scroll', toggleBackToTop);
+        });
+    </script>
+
+    <style>
+        .combinatorics-types {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .combinatorics-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            flex: 1;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+        
+        .combinatorics-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .combinatorics-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .combinatorics-item strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .combinatorics-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        .homework-exercise {
+            background: var(--white);
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .homework-exercise:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .exercise-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .exercise-toggle {
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-solution {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid var(--success);
+            display: none;
+        }
+
+        .exercise-solution strong {
+            color: var(--success);
+        }
+        
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+        }
+        
+        .back-to-top-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .combinatorics-types {
+                flex-direction: column;
+            }
+            
+            .combinatorics-item {
+                min-width: auto;
+            }
+        }
+    </style>
+</body>
+</html>

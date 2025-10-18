@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ймовірність | Леся Казінова</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/chapters.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <a href="../index.html" class="home-link">
+                    <div class="logo">М</div>
+                </a>
+                <div class="school-info">
+                    <h1>Ймовірність</h1>
+                    <p class="subtitle">Розділ 7 | Леся Казінова</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html" class="nav-link">← На головну</a>
+                <a href="6-combinatorics.html" class="nav-link">← Попередній</a>
+                <a href="#" class="nav-link">Наступний →</a>
+            </nav>
+        </header>
+
+        <div class="chapter-nav">
+            <div class="chapter-actions">
+                <a href="6-combinatorics.html" class="nav-button prev">← Попередній</a>
+                <a href="#" class="nav-button next primary">Наступний →</a>
+            </div>
+        </div>
+
+        <main class="chapter-content">
+            <!-- ТЕОРІЯ -->
+            <section id="theory" class="content-section section-theory">
+                <h2 class="section-title">📚 Теорія: Ймовірність</h2>
+                
+                <h3>7.1. Що таке ймовірність? 🎲</h3>
+                <div class="definition-box">
+                    <strong>Ймовірність</strong> — це число від 0 до 1, яке показує, наскільки ймовірно, що певна подія станеться.
+                    
+                    <div class="real-life-example">
+                        <div class="example-icon">🌧️</div>
+                        <div class="example-content">
+                            <strong>Приклад з життя:</strong><br>
+                            Коли метеоролог каже "ймовірність дощу 70%", це означає, що дуже ймовірно, що буде дощ. А якщо "10%" — майже напевно не буде!
+                        </div>
+                    </div>
+
+                    <div class="probability-scale">
+                        <div class="scale-item">
+                            <div class="probability-value">0</div>
+                            <div class="probability-label">Неможливо</div>
+                            <div class="example">Сонце зійде на заході</div>
+                        </div>
+                        <div class="scale-item">
+                            <div class="probability-value">0.5</div>
+                            <div class="probability-label">50/50</div>
+                            <div class="example">Випаде "орел" при підкиданні монети</div>
+                        </div>
+                        <div class="scale-item">
+                            <div class="probability-value">1</div>
+                            <div class="probability-label">Напевно</div>
+                            <div class="example">Сонце зійде завтра</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>7.2. Основна формула ймовірності 🧮</h3>
+                <div class="definition-box">
+                    <div class="math-formula">P(A) = m/n</div>
+                    
+                    <div class="simple-explanation">
+                        <strong>Простою мовою:</strong><br>
+                        <strong>P(A)</strong> — ймовірність події A<br>
+                        <strong>m</strong> — кількість сприятливих результатів<br>
+                        <strong>n</strong> — загальна кількість можливих результатів
+                    </div>
+
+                    <div class="step-by-step">
+                        <strong>Як знаходити ймовірність:</strong>
+                        <div class="step">1. Знайти всі можливі результати (n)</div>
+                        <div class="step">2. Знайти сприятливі результати (m)</div>
+                        <div class="step">3. Поділити: P = m/n</div>
+                    </div>
+                </div>
+
+                <h3>7.3. Приклади з монетами та кубиками 🪙🎲</h3>
+                
+                <div class="probability-examples">
+                    <div class="probability-card">
+                        <div class="card-icon">🪙</div>
+                        <h4>Підкидання монети</h4>
+                        <div class="card-content">
+                            <strong>Задача:</strong> Яка ймовірність випадання "орла"?<br>
+                            <strong>Можливі результати:</strong> орел, решка (n=2)<br>
+                            <strong>Сприятливі:</strong> орел (m=1)<br>
+                            <strong>Відповідь:</strong> P = 1/2 = 0.5
+                        </div>
+                    </div>
+
+                    <div class="probability-card">
+                        <div class="card-icon">🎲</div>
+                        <h4>Кидання кубика</h4>
+                        <div class="card-content">
+                            <strong>Задача:</strong> Яка ймовірність випадання 5?<br>
+                            <strong>Можливі результати:</strong> 1,2,3,4,5,6 (n=6)<br>
+                            <strong>Сприятливі:</strong> 5 (m=1)<br>
+                            <strong>Відповідь:</strong> P = 1/6 ≈ 0.167
+                        </div>
+                    </div>
+
+                    <div class="probability-card">
+                        <div class="card-icon">🎯</div>
+                        <h4>Кілька подій</h4>
+                        <div class="card-content">
+                            <strong>Задача:</strong> Яка ймовірність випадання парного числа?<br>
+                            <strong>Можливі результати:</strong> 1,2,3,4,5,6 (n=6)<br>
+                            <strong>Сприятливі:</strong> 2,4,6 (m=3)<br>
+                            <strong>Відповідь:</strong> P = 3/6 = 1/2 = 0.5
+                        </div>
+                    </div>
+                </div>
+
+                <h3>7.4. Типи подій: незалежні та залежні 🔄</h3>
+                
+                <div class="events-types">
+                    <div class="event-type">
+                        <h4>✅ Незалежні події</h4>
+                        <p>Результат однієї події НЕ впливає на іншу</p>
+                        <div class="formula-small">P(A і B) = P(A) × P(B)</div>
+                        <div class="example">
+                            <strong>Приклад:</strong> Двічі підкинути монету<br>
+                            Ймовірність двох "орлів": (1/2) × (1/2) = 1/4
+                        </div>
+                    </div>
+
+                    <div class="event-type">
+                        <h4>🔄 Залежні події</h4>
+                        <p>Результат однієї події ВПЛИВАЄ на іншу</p>
+                        <div class="formula-small">P(A і B) = P(A) × P(B|A)</div>
+                        <div class="example">
+                            <strong>Приклад:</strong> Вийняти дві кульки з коробки без повернення<br>
+                            Друга кулька залежить від того, яку вийняли першу
+                        </div>
+                    </div>
+                </div>
+
+                <h3>7.5. Сума ймовірностей: або/або ➕</h3>
+                <div class="definition-box">
+                    <div class="math-formula">P(A або B) = P(A) + P(B) - P(A і B)</div>
+
+                    <div class="simple-explanation">
+                        <strong>Для несумісних подій (які не можуть статися разом):</strong><br>
+                        <div class="math-formula">P(A або B) = P(A) + P(B)</div>
+                    </div>
+
+                    <div class="example-with-solution">
+                        <strong>Задача:</strong> Яка ймовірність випадання 2 або 4 на кубику?<br>
+                        <strong>Розв'язок:</strong> Події несумісні (не можуть статися разом)<br>
+                        P(2) = 1/6, P(4) = 1/6<br>
+                        P(2 або 4) = 1/6 + 1/6 = 2/6 = 1/3
+                    </div>
+                </div>
+
+                <h3>7.6. Дерево ймовірностей 🌳</h3>
+                <div class="definition-box">
+                    <strong>Дерево ймовірностей</strong> — це схема, яка допомагає візуалізувати всі можливі результати та їх ймовірності.
+
+                    <div class="probability-tree-large">
+                        <div class="tree-title">Два кидки монети</div>
+                        
+                        <div class="tree-level">
+                            <div class="tree-node main-node">
+                                <div class="node-label">Початок</div>
+                            </div>
+                        </div>
+
+                        <div class="tree-level">
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - ОРЕЛ</div>
+                                <div class="tree-node">
+                                    <div class="node-label">Перший кидок: Орел</div>
+                                </div>
+                            </div>
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - РЕШКА</div>
+                                <div class="tree-node">
+                                    <div class="node-label">Перший кидок: Решка</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tree-level">
+                            <!-- Гілка від Орла -->
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - ОРЕЛ</div>
+                                <div class="tree-node final-node">
+                                    <div class="node-label">Орел-Орел</div>
+                                    <div class="final-probability">Ймовірність: ¼</div>
+                                </div>
+                            </div>
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - РЕШКА</div>
+                                <div class="tree-node final-node">
+                                    <div class="node-label">Орел-Решка</div>
+                                    <div class="final-probability">Ймовірність: ¼</div>
+                                </div>
+                            </div>
+
+                            <!-- Гілка від Решки -->
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - ОРЕЛ</div>
+                                <div class="tree-node final-node">
+                                    <div class="node-label">Решка-Орел</div>
+                                    <div class="final-probability">Ймовірність: ¼</div>
+                                </div>
+                            </div>
+                            <div class="tree-branch">
+                                <div class="branch-line"></div>
+                                <div class="branch-probability">½ - РЕШКА</div>
+                                <div class="tree-node final-node">
+                                    <div class="node-label">Решка-Решка</div>
+                                    <div class="final-probability">Ймовірність: ¼</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tree-summary">
+                            <strong>Разом:</strong> 4 можливі результати, кожен з ймовірністю ¼ = 0.25
+                        </div>
+                    </div>
+
+                    <div class="tree-explanation">
+                        <div class="explanation-item">
+                            <div class="explanation-icon">📌</div>
+                            <div class="explanation-text">
+                                <strong>Як читати дерево:</strong><br>
+                                Рухаємося зверху вниз, перемножуємо ймовірності на гілках
+                            </div>
+                        </div>
+                        <div class="explanation-item">
+                            <div class="explanation-icon">🧮</div>
+                            <div class="explanation-text">
+                                <strong>Приклад:</strong> Ймовірність "Орел-Орел" = ½ × ½ = ¼
+                            </div>
+                        </div>
+                        <div class="explanation-item">
+                            <div class="explanation-icon">🎯</div>
+                            <div class="explanation-text">
+                                <strong>Перевага:</strong> Бачимо ВСІ можливі результати одразу!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>7.7. Практичне застосування ймовірності 🎯</h3>
+                <div class="definition-box">
+                    <div class="real-applications">
+                        <div class="application">
+                            <div class="app-icon">🎰</div>
+                            <div class="app-content">
+                                <strong>Азартні ігри</strong><br>
+                                Казино використовують ймовірність, щоб завжди мати перевагу
+                            </div>
+                        </div>
+                        <div class="application">
+                            <div class="app-icon">🏥</div>
+                            <div class="app-content">
+                                <strong>Медицина</strong><br>
+                                Ймовірність захворіти, ефективність ліків
+                            </div>
+                        </div>
+                        <div class="application">
+                            <div class="app-icon">🌦️</div>
+                            <div class="app-content">
+                                <strong>Прогноз погоди</strong><br>
+                                Метеорологи використовують ймовірність для прогнозів
+                            </div>
+                        </div>
+                        <div class="application">
+                            <div class="app-icon">📊</div>
+                            <div class="app-content">
+                                <strong>Страхування</strong><br>
+                                Розраховують ймовірність аварій для тарифів
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ІНТЕРАКТИВНИЙ СИМУЛЯТОР -->
+            <section id="interactive" class="content-section">
+                <h2 class="section-title">🎲 Інтерактивний симулятор</h2>
+                
+                <div class="simulator-box">
+                    <div class="simulator-controls">
+                        <span>Експеримент:</span>
+                        <select id="experimentType" onchange="updateSimulator()">
+                            <option value="coin">Підкидання монети</option>
+                            <option value="dice">Кидання кубика</option>
+                            <option value="cards">Витяг картки</option>
+                        </select>
+                        
+                        <span>Кількість спроб:</span>
+                        <input type="number" id="attemptsCount" value="100" min="10" max="1000" step="10">
+                        
+                        <button onclick="runSimulation()">Запустити симуляцію</button>
+                    </div>
+                    
+                    <div class="simulator-results">
+                        <div class="results-stats" id="simulationStats">
+                            Запустіть симуляцію для отримання результатів
+                        </div>
+                        <div class="results-chart">
+                            <canvas id="probabilityChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="definition-box">
+                    <div id="simulationExplanation">
+                        Симуляція допоможе побачити, як теоретична ймовірність збігається з практичною при великій кількості спроб!
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИКЛАДИ -->
+            <section id="examples" class="content-section section-examples">
+                <h2 class="section-title">🔍 Приклади розв'язування</h2>
+
+                <div class="example">
+                    <div class="example-title">Приклад 1: Монета</div>
+                    <strong>Задача:</strong> Яка ймовірність випадання принаймні одного "орла" при двох підкиданнях монети?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    Протилежна подія: "жодного орла" = дві "решки"<br>
+                    P(дві решки) = 1/2 × 1/2 = 1/4<br>
+                    P(принаймні один орел) = 1 - 1/4 = 3/4<br>
+                    <strong>Відповідь:</strong> 0.75
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 2: Кубики</div>
+                    <strong>Задача:</strong> Яка ймовірність, що при киданні двох кубиків сума буде 7?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    Усього можливих результатів: 6 × 6 = 36<br>
+                    Сприятливі пари: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 пар<br>
+                    P(сума=7) = 6/36 = 1/6<br>
+                    <strong>Відповідь:</strong> ≈ 0.167
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 3: Картки</div>
+                    <strong>Задача:</strong> З колоди 36 карт виймають одну. Яка ймовірність витягнути туза?<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    Усього карт: 36<br>
+                    Тузів: 4<br>
+                    P(туз) = 4/36 = 1/9<br>
+                    <strong>Відповідь:</strong> ≈ 0.111
+                </div>
+            </section>
+
+            <!-- ЗАВДАННЯ НА УРОЦІ -->
+            <section id="class-work" class="content-section section-practice">
+                <h2 class="section-title">✏️ Завдання на уроці</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.1:</div>
+                    Яка ймовірність випадання 6 на кубику?
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.2:</div>
+                    Яка ймовірність випадання числа більше за 4 на кубику?
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.1:</div>
+                    Яка ймовірність випадання двох "орлів" поспіль?
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.2:</div>
+                    З урни з 3 червоними і 2 синіми кульками виймають одну. Яка ймовірність, що вона червона?
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.1:</div>
+                    Яка ймовірність випадання суми 8 при киданні двох кубиків?
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.2:</div>
+                    З колоди 36 карт виймають дві. Яка ймовірність, що обидві будуть піками?
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+            </section>
+
+            <!-- ДОМАШНЄ ЗАВДАННЯ -->
+            <section id="homework" class="content-section section-homework">
+                <h2 class="section-title">🏠 Домашнє завдання</h2>
+
+                <div class="homework-exercise" onclick="toggleSolution(1)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">1:</div>
+                        <div class="exercise-text">Яка ймовірність випадання числа, що ділиться на 3, на кубику?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution1">
+                        <strong>Розв'язок:</strong><br>
+                        Можливі результати: 1,2,3,4,5,6 (n=6)<br>
+                        Числа, що діляться на 3: 3,6 (m=2)<br>
+                        P = 2/6 = 1/3<br>
+                        <strong>Відповідь:</strong> 1/3 ≈ 0.333
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(2)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">2:</div>
+                        <div class="exercise-text">Яка ймовірність випадання принаймні однієї "решки" при трьох підкиданнях монети?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution2">
+                        <strong>Розв'язок:</strong><br>
+                        Протилежна подія: "жодної решки" = три "орли"<br>
+                        P(три орли) = (1/2)³ = 1/8<br>
+                        P(принаймні одна решка) = 1 - 1/8 = 7/8<br>
+                        <strong>Відповідь:</strong> 7/8 = 0.875
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(3)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">3:</div>
+                        <div class="exercise-text">У коробці 4 червоні, 3 сині і 2 зелених кульки. Яка ймовірність вийняти червону або синю?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution3">
+                        <strong>Розв'язок:</strong><br>
+                        Усього кульок: 4+3+2 = 9<br>
+                        P(червона) = 4/9<br>
+                        P(синя) = 3/9 = 1/3<br>
+                        Події несумісні (не можна вийняти одночасно червону і синю)<br>
+                        P(червона або синя) = 4/9 + 3/9 = 7/9<br>
+                        <strong>Відповідь:</strong> 7/9 ≈ 0.778
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(4)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">4:</div>
+                        <div class="exercise-text">Яка ймовірність, що при киданні двох кубиків випадуть два однакових числа?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution4">
+                        <strong>Розв'язок:</strong><br>
+                        Усього результатів: 6 × 6 = 36<br>
+                        Сприятливі: (1,1), (2,2), (3,3), (4,4), (5,5), (6,6) → 6 результатів<br>
+                        P = 6/36 = 1/6<br>
+                        <strong>Відповідь:</strong> 1/6 ≈ 0.167
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВІДПОВІДІ ДЛЯ УРОКУ -->
+            <section id="answers" class="content-section section-answers">
+                <h2 class="section-title">📋 Відповіді для роботи на уроці</h2>
+
+                <div class="answer-box">
+                    <strong>1.1:</strong> 1/6 ≈ 0.167<br>
+                    <strong>1.2:</strong> 1/3 ≈ 0.333<br>
+                    <strong>2.1:</strong> 1/4 = 0.25<br>
+                    <strong>2.2:</strong> 3/5 = 0.6<br>
+                    <strong>3.1:</strong> 5/36 ≈ 0.139<br>
+                    <strong>3.2:</strong> 1/21 ≈ 0.048
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">М</div>
+                    <div class="footer-info">
+                        <h4>Онлайн школа математики</h4>
+                        <p>Леся Казінова</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button id="backToTop" class="back-to-top-btn">
+        ↑
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Інтерактивний симулятор ймовірності
+        let probabilityChart = null;
+
+        function updateSimulator() {
+            const type = document.getElementById('experimentType').value;
+            // Можна додати логіку для оновлення інтерфейсу
+        }
+
+        function runSimulation() {
+            const type = document.getElementById('experimentType').value;
+            const attempts = parseInt(document.getElementById('attemptsCount').value) || 100;
+            
+            let results = {};
+            let theoretical = {};
+
+            if (type === 'coin') {
+                // Симуляція монети
+                let heads = 0;
+                for (let i = 0; i < attempts; i++) {
+                    if (Math.random() < 0.5) heads++;
+                }
+                results = {
+                    'Орел': heads,
+                    'Решка': attempts - heads
+                };
+                theoretical = {
+                    'Орел': 0.5,
+                    'Решка': 0.5
+                };
+            } else if (type === 'dice') {
+                // Симуляція кубика
+                let counts = [0,0,0,0,0,0];
+                for (let i = 0; i < attempts; i++) {
+                    const roll = Math.floor(Math.random() * 6) + 1;
+                    counts[roll-1]++;
+                }
+                results = {
+                    '1': counts[0],
+                    '2': counts[1],
+                    '3': counts[2],
+                    '4': counts[3],
+                    '5': counts[4],
+                    '6': counts[5]
+                };
+                theoretical = {
+                    '1': 1/6, '2': 1/6, '3': 1/6, '4': 1/6, '5': 1/6, '6': 1/6
+                };
+            }
+
+            displayResults(results, theoretical, attempts);
+            updateChart(results, theoretical, attempts);
+        }
+
+        function displayResults(results, theoretical, attempts) {
+            let html = '<strong>Результати симуляції (' + attempts + ' спроб):</strong><br>';
+            
+            for (const [outcome, count] of Object.entries(results)) {
+                const experimentalProb = (count / attempts).toFixed(3);
+                const theoreticalProb = theoretical[outcome].toFixed(3);
+                html += `${outcome}: ${count} разів (експер. ${experimentalProb}, теор. ${theoreticalProb})<br>`;
+            }
+            
+            document.getElementById('simulationStats').innerHTML = html;
+        }
+
+        function updateChart(results, theoretical, attempts) {
+            const ctx = document.getElementById('probabilityChart').getContext('2d');
+            
+            if (probabilityChart) {
+                probabilityChart.destroy();
+            }
+            
+            const labels = Object.keys(results);
+            const experimentalData = Object.values(results).map(count => count/attempts);
+            const theoreticalData = Object.values(theoretical);
+            
+            probabilityChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Експериментальна',
+                            data: experimentalData,
+                            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Теоретична',
+                            data: theoreticalData,
+                            backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            borderWidth: 1,
+                            type: 'line'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            title: {
+                                display: true,
+                                text: 'Ймовірність'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Результат'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Функція для розгортання/згортання розв'язків
+        function toggleSolution(number) {
+            const solution = document.getElementById('solution' + number);
+            const toggle = event.currentTarget.querySelector('.exercise-toggle');
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                toggle.textContent = '▼';
+            } else {
+                solution.style.display = 'block';
+                toggle.textContent = '▲';
+            }
+        }
+
+        // Ініціалізація
+        document.addEventListener('DOMContentLoaded', function() {
+            // Сховати всі розв'язки
+            for (let i = 1; i <= 4; i++) {
+                const solution = document.getElementById('solution' + i);
+                if (solution) {
+                    solution.style.display = 'none';
+                }
+            }
+            
+            // Кнопка "Наверх"
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+            
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+            
+            backToTopBtn.addEventListener('click', scrollToTop);
+            window.addEventListener('scroll', toggleBackToTop);
+        });
+    </script>
+
+    <style>
+        .probability-scale {
+            display: flex;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .scale-item {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 12px;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .probability-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .probability-label {
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        .probability-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .probability-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .probability-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .events-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .event-type {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .event-type h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* ВЕЛИКЕ ДЕРЕВО ЙМОВІРНОСТЕЙ */
+        .probability-tree-large {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 3px solid #dee2e6;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .tree-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .tree-node {
+            background: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            min-width: 200px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            font-size: 1.1rem;
+        }
+
+        .main-node {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            font-size: 1.3rem;
+        }
+
+        .node-label {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tree-branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .branch-line {
+            width: 4px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--primary-color), #ccc);
+            margin: 0.5rem 0;
+        }
+
+        .branch-probability {
+            background: #ffeb3b;
+            color: #333;
+            padding: 0.8rem 1.2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin: 0.8rem 0;
+            border: 3px solid #ffc107;
+            box-shadow: 0 4px 12px rgba(255,193,7,0.4);
+        }
+
+        .final-node {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            border-color: #4caf50;
+            min-width: 180px;
+        }
+
+        .final-probability {
+            font-size: 1.1rem;
+            color: #2e7d32;
+            font-weight: 700;
+            margin-top: 0.8rem;
+        }
+
+        .tree-summary {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border: 3px solid #2196f3;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .tree-explanation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .explanation-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        .explanation-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .explanation-text {
+            flex: 1;
+        }
+
+        .explanation-text strong {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .real-applications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .application {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .app-icon {
+            font-size: 1.5rem;
+        }
+        
+        .simulator-box {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .simulator-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .simulator-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+        
+        .results-stats {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            font-size: 1.1rem;
+        }
+        
+        /* Адаптивність для мобільних */
+        @media (max-width: 768px) {
+            .probability-scale {
+                flex-direction: column;
+            }
+            
+            .simulator-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .simulator-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .probability-tree-large {
+                padding: 1rem;
+            }
+            
+            .tree-level {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .tree-node {
+                min-width: auto;
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+            
+            .branch-line {
+                height: 50px;
+            }
+            
+            .tree-explanation {
+                grid-template-columns: 1fr;
+            }
+            
+            .node-label {
+                font-size: 1.1rem;
+            }
+            
+            .branch-probability {
+                font-size: 1.1rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .final-probability {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .probability-tree-large {
+                padding: 0.8rem;
+            }
+            
+            .tree-node {
+                padding: 1rem;
+            }
+            
+            .node-label {
+                font-size: 1rem;
+            }
+            
+            .branch-probability {
+                font-size: 1rem;
+            }
+
+            .tree-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квадратні рівняння | Леся Казінова</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/chapters.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <a href="../index.html" class="home-link">
+                    <div class="logo">М</div>
+                </a>
+                <div class="school-info">
+                    <h1>Квадратні рівняння</h1>
+                    <p class="subtitle">Розділ 1 | Леся Казінова</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html" class="nav-link">← На головну</a>
+                <a href="2-quadratic-functions.html" class="nav-link">Наступний →</a>
+            </nav>
+        </header>
+
+        <div class="chapter-nav">
+            <div class="chapter-actions">
+                <a href="../index.html" class="nav-button prev">← На головну</a>
+                <a href="2-quadratic-functions.html" class="nav-button next primary">Наступний →</a>
+            </div>
+        </div>
+
+        <main class="chapter-content">
+            <!-- ТЕОРІЯ -->
+            <section id="theory" class="content-section section-theory">
+                <h2 class="section-title">📚 Теорія</h2>
+                
+                <h3>1.1. Означення</h3>
+                <div class="definition-box">
+                    <strong>Квадратне рівняння</strong> — рівняння виду:
+                    <div class="math-formula">ax² + bx + c = 0</div>
+                    де a, b, c — числа, a ≠ 0
+                </div>
+
+                <h3>1.2. Дискримінант</h3>
+                <div class="definition-box">
+                    <div class="math-formula">D = b² - 4ac</div>
+                    Кількість розв'язків залежить від D:
+                    <table>
+                        <tr><th>D</th><th>Кількість коренів</th></tr>
+                        <tr><td>D > 0</td><td>2 різних корені</td></tr>
+                        <tr><td>D = 0</td><td>1 корінь (подвійний)</td></tr>
+                        <tr><td>D < 0</td><td>Немає дійсних коренів</td></tr>
+                    </table>
+                </div>
+
+                <h3>1.3. Формули коренів</h3>
+                <div class="definition-box">
+                    <div class="math-formula">
+                        x₁ = (-b + √D)/(2a)<br>
+                        x₂ = (-b - √D)/(2a)
+                    </div>
+                    Якщо D = 0: <div class="math-formula">x = -b/(2a)</div>
+                </div>
+
+                <h3>1.4. Теорема Вієта</h3>
+                <div class="definition-box">
+                    Для зведеного рівняння (a=1): x² + px + q = 0
+                    <div class="math-formula">
+                        x₁ + x₂ = -p<br>
+                        x₁ · x₂ = q
+                    </div>
+                    Для повного рівняння:
+                    <div class="math-formula">
+                        x₁ + x₂ = -b/a<br>
+                        x₁ · x₂ = c/a
+                    </div>
+                </div>
+
+                <h3>1.5. Неповні квадратні рівняння</h3>
+                <div class="example">
+                    <div class="example-title">📌 Типи неповних рівнянь:</div>
+                    <strong>1. b = 0, c = 0:</strong> ax² = 0 → x = 0<br>
+                    <strong>2. b = 0:</strong> ax² + c = 0 → x = ±√(-c/a)<br>
+                    <strong>3. c = 0:</strong> ax² + bx = 0 → x(ax + b) = 0
+                </div>
+            </section>
+
+            <!-- ІНТЕРАКТИВНИЙ КАЛЬКУЛЯТОР -->
+            <section id="interactive" class="content-section">
+                <h2 class="section-title">🧮 Інтерактивний калькулятор</h2>
+                
+                <div class="calculator-box">
+                    <div class="graph-controls">
+                        <span>Розв'язати: </span>
+                        <input type="number" id="eqA" value="1" placeholder="a">
+                        <span>x² + </span>
+                        <input type="number" id="eqB" value="-3" placeholder="b">
+                        <span>x + </span>
+                        <input type="number" id="eqC" value="2" placeholder="c">
+                        <span> = 0</span>
+                        <button onclick="solveEquation()">Розв'язати</button>
+                    </div>
+                    <div class="calculator-result" id="equationResult">
+                        Введіть коефіцієнти та натисніть "Розв'язати"
+                    </div>
+                </div>
+
+                <div class="definition-box">
+                    <div id="solutionSteps">
+                        <!-- Тут будуть кроки розв'язку -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИКЛАДИ -->
+            <section id="examples" class="content-section section-examples">
+                <h2 class="section-title">🔍 Приклади розв'язування</h2>
+
+                <div class="example">
+                    <div class="example-title">Приклад 1: Повне рівняння</div>
+                    <strong>2x² - 5x + 2 = 0</strong><br>
+                    D = (-5)² - 4·2·2 = 25 - 16 = 9<br>
+                    x₁ = (5 + 3)/(2·2) = 8/4 = 2<br>
+                    x₂ = (5 - 3)/(2·2) = 2/4 = 0.5<br>
+                    <strong>Відповідь:</strong> x = 2; x = 0.5
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 2: Теорема Вієта</div>
+                    <strong>x² - 7x + 12 = 0</strong><br>
+                    x₁ + x₂ = 7<br>
+                    x₁ · x₂ = 12<br>
+                    Підбираємо: 3 + 4 = 7, 3·4 = 12<br>
+                    <strong>Відповідь:</strong> x = 3; x = 4
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 3: Неповне рівняння</div>
+                    <strong>3x² - 12 = 0</strong><br>
+                    3x² = 12<br>
+                    x² = 4<br>
+                    x = ±2<br>
+                    <strong>Відповідь:</strong> x = 2; x = -2
+                </div>
+            </section>
+
+            <!-- ЗАВДАННЯ НА УРОЦІ -->
+            <section id="class-work" class="content-section section-practice">
+                <h2 class="section-title">✏️ Завдання на уроці</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.1:</div>
+                    Розв'яжіть: x² - 5x + 6 = 0
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.2:</div>
+                    Розв'яжіть: 2x² + 3x - 2 = 0
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.1:</div>
+                    Розв'яжіть: x² - 4 = 0
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.2:</div>
+                    Розв'яжіть: 3x² - 6x = 0
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.1:</div>
+                    Складіть квадратне рівняння з коренями 2 і 5
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.2:</div>
+                    Знайдіть суму та добуток коренів: 2x² - 8x + 6 = 0
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">4.1:</div>
+                    При якому k рівняння x² + kx + 9 = 0 має один корінь?
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+            </section>
+
+            <!-- ДОМАШНЄ ЗАВДАННЯ -->
+            <section id="homework" class="content-section section-homework">
+                <h2 class="section-title">🏠 Домашнє завдання</h2>
+
+                <div class="homework-exercise" onclick="toggleSolution(1)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">1:</div>
+                        <div class="exercise-text">Розв'яжіть: 3x² - 7x + 2 = 0</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution1">
+                        <strong>Розв'язок:</strong><br>
+                        a = 3, b = -7, c = 2<br>
+                        D = (-7)² - 4·3·2 = 49 - 24 = 25<br>
+                        x₁ = (7 + 5)/(2·3) = 12/6 = 2<br>
+                        x₂ = (7 - 5)/(2·3) = 2/6 = 1/3<br>
+                        <strong>Відповідь:</strong> x = 2; x = 1/3
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(2)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">2:</div>
+                        <div class="exercise-text">Розв'яжіть: x² - 8x + 15 = 0 (теорема Вієта)</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution2">
+                        <strong>Розв'язок:</strong><br>
+                        x² - 8x + 15 = 0<br>
+                        x₁ + x₂ = 8<br>
+                        x₁ · x₂ = 15<br>
+                        Підбираємо числа: 3 + 5 = 8, 3·5 = 15<br>
+                        <strong>Відповідь:</strong> x = 3; x = 5
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(3)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">3:</div>
+                        <div class="exercise-text">Розв'яжіть: 4x² - 9 = 0</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution3">
+                        <strong>Розв'язок:</strong><br>
+                        4x² - 9 = 0<br>
+                        4x² = 9<br>
+                        x² = 9/4<br>
+                        x = ±3/2<br>
+                        <strong>Відповідь:</strong> x = 1.5; x = -1.5
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(4)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">4:</div>
+                        <div class="exercise-text">Складіть квадратне рівняння з коренями -2 і 3</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution4">
+                        <strong>Розв'язок:</strong><br>
+                        За теоремою Вієта для x² + px + q = 0:<br>
+                        p = -(x₁ + x₂) = -(-2 + 3) = -1<br>
+                        q = x₁ · x₂ = (-2)·3 = -6<br>
+                        Рівняння: x² - x - 6 = 0<br>
+                        <strong>Відповідь:</strong> x² - x - 6 = 0
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(5)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">5:</div>
+                        <div class="exercise-text">При якому m рівняння x² + mx + 16 = 0 має один корінь?</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution5">
+                        <strong>Розв'язок:</strong><br>
+                        Умова одного кореня: D = 0<br>
+                        D = m² - 4·1·16 = m² - 64 = 0<br>
+                        m² = 64<br>
+                        m = ±8<br>
+                        <strong>Відповідь:</strong> m = 8 або m = -8
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(6)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">6:</div>
+                        <div class="exercise-text">Один з коренів рівняння x² - 13x + q = 0 дорівнює 5. Знайдіть q та другий корінь.</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution6">
+                        <strong>Розв'язок:</strong><br>
+                        Нехай x₁ = 5, тоді за теоремою Вієта:<br>
+                        x₁ + x₂ = 13 → 5 + x₂ = 13 → x₂ = 8<br>
+                        x₁ · x₂ = q → 5·8 = q → q = 40<br>
+                        Перевірка: x² - 13x + 40 = 0<br>
+                        D = 169 - 160 = 9, корені: (13±3)/2 = 5 і 8<br>
+                        <strong>Відповідь:</strong> q = 40, другий корінь x = 8
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВІДПОВІДІ ДЛЯ УРОКУ -->
+            <section id="answers" class="content-section section-answers">
+                <h2 class="section-title">📋 Відповіді для роботи на уроці</h2>
+
+                <div class="answer-box">
+                    <strong>1.1:</strong> x = 2; x = 3<br>
+                    <strong>1.2:</strong> x = 0.5; x = -2<br>
+                    <strong>2.1:</strong> x = 2; x = -2<br>
+                    <strong>2.2:</strong> x = 0; x = 2<br>
+                    <strong>3.1:</strong> x² - 7x + 10 = 0<br>
+                    <strong>3.2:</strong> сума = 4, добуток = 3<br>
+                    <strong>4.1:</strong> k = ±6
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">М</div>
+                    <div class="footer-info">
+                        <h4>Онлайн школа математики</h4>
+                        <p>Леся Казінова</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Функція для розв'язування рівняння
+        function solveEquation() {
+            const a = parseFloat(document.getElementById('eqA').value) || 0;
+            const b = parseFloat(document.getElementById('eqB').value) || 0;
+            const c = parseFloat(document.getElementById('eqC').value) || 0;
+            
+            if (a === 0) {
+                document.getElementById('equationResult').innerHTML = 
+                    '<strong style="color: var(--accent-color);">Помилка: a не може дорівнювати 0</strong>';
+                return;
+            }
+
+            const D = b * b - 4 * a * c;
+            let result = '';
+            let steps = '';
+
+            steps += `<strong>Рівняння:</strong> ${a}x² + ${b}x + ${c} = 0<br>`;
+            steps += `<strong>Крок 1:</strong> Знаходимо дискримінант D = b² - 4ac<br>`;
+            steps += `D = (${b})² - 4·${a}·${c} = ${b*b} - ${4*a*c} = ${D}<br>`;
+
+            if (D > 0) {
+                const x1 = (-b + Math.sqrt(D)) / (2 * a);
+                const x2 = (-b - Math.sqrt(D)) / (2 * a);
+                result = `<strong style="color: var(--success);">Два корені:</strong> x₁ = ${x1.toFixed(2)}, x₂ = ${x2.toFixed(2)}`;
+                steps += `<strong>Крок 2:</strong> D > 0, два корені:<br>`;
+                steps += `x₁ = (-b + √D)/(2a) = (${-b} + ${Math.sqrt(D).toFixed(2)})/(2·${a}) = ${x1.toFixed(2)}<br>`;
+                steps += `x₂ = (-b - √D)/(2a) = (${-b} - ${Math.sqrt(D).toFixed(2)})/(2·${a}) = ${x2.toFixed(2)}`;
+            } else if (D === 0) {
+                const x = -b / (2 * a);
+                result = `<strong style="color: var(--success);">Один корінь:</strong> x = ${x.toFixed(2)}`;
+                steps += `<strong>Крок 2:</strong> D = 0, один корінь:<br>`;
+                steps += `x = -b/(2a) = ${-b}/(2·${a}) = ${x.toFixed(2)}`;
+            } else {
+                result = `<strong style="color: var(--accent-color);">Дійсних коренів немає</strong>`;
+                steps += `<strong>Крок 2:</strong> D < 0, дійсних коренів немає`;
+            }
+
+            document.getElementById('equationResult').innerHTML = result;
+            document.getElementById('solutionSteps').innerHTML = steps;
+        }
+
+        // Функція для розгортання/згортання розв'язків
+        function toggleSolution(number) {
+            const solution = document.getElementById('solution' + number);
+            const toggle = event.currentTarget.querySelector('.exercise-toggle');
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                toggle.textContent = '▼';
+            } else {
+                solution.style.display = 'block';
+                toggle.textContent = '▲';
+            }
+        }
+
+        // Спочатку всі розв'язки сховані
+        document.addEventListener('DOMContentLoaded', function() {
+            for (let i = 1; i <= 6; i++) {
+                const solution = document.getElementById('solution' + i);
+                if (solution) {
+                    solution.style.display = 'none';
+                }
+            }
+            
+            // Автоматично розв'язати приклад при завантаженні
+            solveEquation();
+        });
+    </script>
+
+    <style>
+        .homework-exercise {
+            background: var(--white);
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .homework-exercise:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .exercise-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .exercise-toggle {
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-solution {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid var(--success);
+            display: none;
+        }
+
+        .exercise-solution strong {
+            color: var(--success);
+        }
+<!-- Кнопка "Наверх" -->
+<button id="backToTop" class="back-to-top-btn">
+    ↑
+</button>
+
+<script>
+    // Кнопка "Наверх"
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    function toggleBackToTop() {
+        if (window.pageYOffset > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    
+    backToTopBtn.addEventListener('click', scrollToTop);
+    window.addEventListener('scroll', toggleBackToTop);
+</script>
+
+<style>
+    .back-to-top-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        z-index: 1000;
+    }
+    
+    .back-to-top-btn.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .back-to-top-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+<!-- Кнопка "Наверх" -->
+<button id="backToTop" class="back-to-top-btn">
+    ↑
+</button>
+
+<script>
+    // Кнопка "Наверх"
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    function toggleBackToTop() {
+        if (window.pageYOffset > 300) {
+            backToTopBtn.classList.add('show');
+        } else {
+            backToTopBtn.classList.remove('show');
+        }
+    }
+    
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    
+    backToTopBtn.addEventListener('click', scrollToTop);
+    window.addEventListener('scroll', toggleBackToTop);
+</script>
+
+<style>
+    .back-to-top-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        z-index: 1000;
+    }
+    
+    .back-to-top-btn.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .back-to-top-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+</style>
+</style>
+    </style>
+</body>
+</html>

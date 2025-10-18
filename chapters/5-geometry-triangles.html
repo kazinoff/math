@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трикутники | Леся Казінова</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/chapters.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <a href="../index.html" class="home-link">
+                    <div class="logo">М</div>
+                </a>
+                <div class="school-info">
+                    <h1>Трикутники</h1>
+                    <p class="subtitle">Розділ 5 | Леся Казінова</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="../index.html" class="nav-link">← На головну</a>
+                <a href="4-logarithms.html" class="nav-link">← Попередній</a>
+                <a href="#" class="nav-link">Наступний →</a>
+            </nav>
+        </header>
+
+        <div class="chapter-nav">
+            <div class="chapter-actions">
+                <a href="4-logarithms.html" class="nav-button prev">← Попередній</a>
+                <a href="#" class="nav-button next primary">Наступний →</a>
+            </div>
+        </div>
+
+        <main class="chapter-content">
+            <!-- ТЕОРІЯ -->
+            <section id="theory" class="content-section section-theory">
+                <h2 class="section-title">📚 Теорія: Трикутники</h2>
+                
+                <h3>5.1. Основні поняття</h3>
+                <div class="definition-box">
+                    <strong>Трикутник</strong> — геометрична фігура, утворена трьома точками, що не лежать на одній прямій, і трьома відрізками, що їх сполучають.
+                    <div class="geometry-figure">
+                        <svg width="200" height="150" viewBox="0 0 200 150">
+                            <polygon points="50,130 150,130 100,50" fill="#e7f3ff" stroke="#667eea" stroke-width="3"/>
+                            <text x="45" y="140" font-size="12">A</text>
+                            <text x="155" y="140" font-size="12">B</text>
+                            <text x="100" y="40" font-size="12">C</text>
+                            <text x="75" y="90" font-size="10">c</text>
+                            <text x="125" y="90" font-size="10">a</text>
+                            <text x="100" y="120" font-size="10">b</text>
+                        </svg>
+                    </div>
+                    <strong>Елементи трикутника:</strong><br>
+                    • Вершини: A, B, C<br>
+                    • Сторони: a = BC, b = AC, c = AB<br>
+                    • Кути: ∠A, ∠B, ∠C
+                </div>
+
+                <h3>5.2. Види трикутників</h3>
+                <div class="definition-box">
+                    <div class="geometry-gallery">
+                        <div class="geometry-item">
+                            <svg width="120" height="100" viewBox="0 0 120 100">
+                                <polygon points="30,80 90,80 60,30" fill="#e8f5e8" stroke="#28a745" stroke-width="2"/>
+                                <text x="60" y="95" font-size="10" text-anchor="middle">Різносторонній</text>
+                            </svg>
+                        </div>
+                        <div class="geometry-item">
+                            <svg width="120" height="100" viewBox="0 0 120 100">
+                                <polygon points="40,80 80,80 60,40" fill="#fff3cd" stroke="#ffc107" stroke-width="2"/>
+                                <text x="60" y="95" font-size="10" text-anchor="middle">Рівнобедрений</text>
+                            </svg>
+                        </div>
+                        <div class="geometry-item">
+                            <svg width="120" height="100" viewBox="0 0 120 100">
+                                <polygon points="40,80 80,80 40,40" fill="#ffe3e3" stroke="#dc3545" stroke-width="2"/>
+                                <text x="60" y="95" font-size="10" text-anchor="middle">Прямокутний</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <table>
+                        <tr><th>Тип</th><th>Властивості</th></tr>
+                        <tr><td><strong>Різносторонній</strong></td><td>Всі сторони різні</td></tr>
+                        <tr><td><strong>Рівнобедрений</strong></td><td>Дві сторони рівні</td></tr>
+                        <tr><td><strong>Рівносторонній</strong></td><td>Всі сторони рівні</td></tr>
+                        <tr><td><strong>Прямокутний</strong></td><td>Один кут 90°</td></tr>
+                    </table>
+                </div>
+
+                <h3>5.3. Теорема Піфагора</h3>
+                <div class="definition-box">
+                    <div class="math-formula">a² + b² = c²</div>
+                    де a, b — катети, c — гіпотенуза прямокутного трикутника
+                    <div class="geometry-figure">
+                        <svg width="180" height="120" viewBox="0 0 180 120">
+                            <polygon points="30,90 30,30 120,90" fill="#e7f3ff" stroke="#667eea" stroke-width="2"/>
+                            <line x1="30" y1="90" x2="30" y2="30" stroke="#dc3545" stroke-width="2"/>
+                            <line x1="30" y1="90" x2="120" y2="90" stroke="#28a745" stroke-width="2"/>
+                            <line x1="30" y1="30" x2="120" y2="90" stroke="#6f42c1" stroke-width="2"/>
+                            <text x="20" y="60" font-size="12">a</text>
+                            <text x="70" y="95" font-size="12">b</text>
+                            <text x="65" y="55" font-size="12">c</text>
+                            <path d="M25,85 L35,85 L35,75" fill="none" stroke="#333" stroke-width="1"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>5.4. Площа трикутника</h3>
+                <div class="definition-box">
+                    <strong>Формули площі:</strong><br>
+                    <div class="math-formula">S = ½ · a · h</div>
+                    <div class="math-formula">S = ½ · a · b · sin(γ)</div>
+                    <div class="math-formula">S = √[p(p-a)(p-b)(p-c)]</div>
+                    де p = (a+b+c)/2 — півпериметр
+                </div>
+            </section>
+
+            <!-- ІНТЕРАКТИВНИЙ КОНСТРУКТОР -->
+            <section id="interactive" class="content-section">
+                <h2 class="section-title">🔧 Інтерактивний конструктор трикутників</h2>
+                
+                <div class="graph-container">
+                    <div class="graph-controls">
+                        <span>Сторона a:</span>
+                        <input type="range" id="sideA" min="50" max="150" value="100" oninput="updateTriangle()">
+                        <span id="sideAValue">100</span>
+                        
+                        <span>Сторона b:</span>
+                        <input type="range" id="sideB" min="50" max="150" value="120" oninput="updateTriangle()">
+                        <span id="sideBValue">120</span>
+                        
+                        <span>Кут γ:</span>
+                        <input type="range" id="angleC" min="30" max="150" value="60" oninput="updateTriangle()">
+                        <span id="angleCValue">60°</span>
+                    </div>
+                    <div class="graph-placeholder">
+                        <canvas id="triangleCanvas" width="400" height="300"></canvas>
+                    </div>
+                    <div class="calculator-result" id="triangleProperties">
+                        Оберіть параметри трикутника
+                    </div>
+                </div>
+            </section>
+
+            <!-- ПРИКЛАДИ -->
+            <section id="examples" class="content-section section-examples">
+                <h2 class="section-title">🔍 Приклади розв'язування</h2>
+
+                <div class="example">
+                    <div class="example-title">Приклад 1: Теорема Піфагора</div>
+                    <strong>Задача:</strong> Знайти гіпотенузу прямокутного трикутника з катетами 6 см і 8 см.<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    c² = a² + b² = 6² + 8² = 36 + 64 = 100<br>
+                    c = √100 = 10 см<br>
+                    <strong>Відповідь:</strong> 10 см
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 2: Площа трикутника</div>
+                    <strong>Задача:</strong> Знайти площу трикутника зі сторонами 5 см, 6 см, 7 см.<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    p = (5+6+7)/2 = 9 см<br>
+                    S = √[9(9-5)(9-6)(9-7)] = √[9·4·3·2] = √216 ≈ 14.7 см²<br>
+                    <strong>Відповідь:</strong> 14.7 см²
+                </div>
+
+                <div class="example">
+                    <div class="example-title">Приклад 3: Рівнобедрений трикутник</div>
+                    <strong>Задача:</strong> Бічна сторона рівнобедреного трикутника 10 см, основа 12 см. Знайти висоту.<br><br>
+                    <strong>Розв'язок:</strong><br>
+                    Висота ділить основу навпіл: 12/2 = 6 см<br>
+                    h² = 10² - 6² = 100 - 36 = 64<br>
+                    h = √64 = 8 см<br>
+                    <strong>Відповідь:</strong> 8 см
+                </div>
+            </section>
+
+            <!-- ЗАВДАННЯ НА УРОЦІ -->
+            <section id="class-work" class="content-section section-practice">
+                <h2 class="section-title">✏️ Завдання на уроці</h2>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.1:</div>
+                    Знайти гіпотенузу прямокутного трикутника з катетами 9 см і 12 см
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">1.2:</div>
+                    Катет прямокутного трикутника 15 см, гіпотенуза 17 см. Знайти другий катет
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.1:</div>
+                    Знайти площу трикутника з основою 10 см і висотою 8 см
+                    <div class="exercise-difficulty difficulty-easy">Легко</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">2.2:</div>
+                    Знайти площу трикутника зі сторонами 13 см, 14 см, 15 см
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.1:</div>
+                    У рівнобедреному трикутнику основа 16 см, бічна сторона 10 см. Знайти висоту
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">3.2:</div>
+                    Дві сторони трикутника 7 см і 9 см, кут між ними 60°. Знайти площу
+                    <div class="exercise-difficulty difficulty-medium">Середньо</div>
+                </div>
+
+                <div class="exercise">
+                    <div class="exercise-number">4.1:</div>
+                    У прямокутному трикутнику висота до гіпотенузи дорівнює 12 см. Відрізки гіпотенузи відносяться як 9:16. Знайти сторони трикутника
+                    <div class="exercise-difficulty difficulty-hard">Складно</div>
+                </div>
+            </section>
+
+            <!-- ДОМАШНЄ ЗАВДАННЯ -->
+            <section id="homework" class="content-section section-homework">
+                <h2 class="section-title">🏠 Домашнє завдання</h2>
+
+                <div class="homework-exercise" onclick="toggleSolution(1)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">1:</div>
+                        <div class="exercise-text">Знайти площу рівностороннього трикутника зі стороною 8 см</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution1">
+                        <strong>Розв'язок:</strong><br>
+                        У рівносторонньому трикутнику висота: h = a√3/2<br>
+                        h = 8·√3/2 = 4√3 см<br>
+                        Площа: S = ½ · a · h = ½ · 8 · 4√3 = 16√3 см²<br>
+                        <strong>Відповідь:</strong> 16√3 см² ≈ 27.71 см²
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(2)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">2:</div>
+                        <div class="exercise-text">У прямокутному трикутнику катети 5 см і 12 см. Знайти висоту, проведену до гіпотенузи</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution2">
+                        <strong>Розв'язок:</strong><br>
+                        1. Знаходимо гіпотенузу: c = √(5² + 12²) = √(25 + 144) = √169 = 13 см<br>
+                        2. Площа трикутника: S = ½ · 5 · 12 = 30 см²<br>
+                        3. З іншого боку: S = ½ · c · h → 30 = ½ · 13 · h<br>
+                        4. h = 60/13 ≈ 4.62 см<br>
+                        <strong>Відповідь:</strong> 60/13 см ≈ 4.62 см
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(3)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">3:</div>
+                        <div class="exercise-text">Сторони трикутника 7 см, 8 см, 9 см. Знайти радіус вписаного кола</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution3">
+                        <strong>Розв'язок:</strong><br>
+                        1. Знаходимо півпериметр: p = (7+8+9)/2 = 12 см<br>
+                        2. Площа за Героном: S = √[12(12-7)(12-8)(12-9)] = √[12·5·4·3] = √720 = 12√5 см²<br>
+                        3. Радіус вписаного кола: r = S/p = 12√5/12 = √5 см<br>
+                        <strong>Відповідь:</strong> √5 см ≈ 2.24 см
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(4)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">4:</div>
+                        <div class="exercise-text">У рівнобедреному трикутнику бічна сторона 10 см, а кут при вершині 120°. Знайти площу</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution4">
+                        <strong>Розв'язок:</strong><br>
+                        1. Кути при основі: (180° - 120°)/2 = 30°<br>
+                        2. Висота до бічної сторони: h = 10·sin(30°) = 10·0.5 = 5 см<br>
+                        3. Основа: a = 2·10·cos(30°) = 20·(√3/2) = 10√3 см<br>
+                        4. Площа: S = ½ · a · h = ½ · 10√3 · 5 = 25√3 см²<br>
+                        <strong>Відповідь:</strong> 25√3 см² ≈ 43.3 см²
+                    </div>
+                </div>
+
+                <div class="homework-exercise" onclick="toggleSolution(5)">
+                    <div class="exercise-header">
+                        <div class="exercise-number">5:</div>
+                        <div class="exercise-text">Довести, що в будь-якому трикутнику медіани перетинаються в одній точці</div>
+                        <div class="exercise-toggle">▼</div>
+                    </div>
+                    <div class="exercise-solution" id="solution5">
+                        <strong>Доведення:</strong><br>
+                        1. Розглянемо трикутник ABC<br>
+                        2. Проведемо медіани AM, BN, CP<br>
+                        3. Медіани ділять одна одну у відношенні 2:1, рахуючи від вершини<br>
+                        4. Точка перетину медіан (центроїд) ділить кожну медіану на відрізки 2/3 і 1/3<br>
+                        5. Оскільки це властивість виконується для всіх медіан, вони перетинаються в одній точці<br>
+                        <strong>Доведено!</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВІДПОВІДІ ДЛЯ УРОКУ -->
+            <section id="answers" class="content-section section-answers">
+                <h2 class="section-title">📋 Відповіді для роботи на уроці</h2>
+
+                <div class="answer-box">
+                    <strong>1.1:</strong> 15 см<br>
+                    <strong>1.2:</strong> 8 см<br>
+                    <strong>2.1:</strong> 40 см²<br>
+                    <strong>2.2:</strong> 84 см²<br>
+                    <strong>3.1:</strong> 6 см<br>
+                    <strong>3.2:</strong> (63√3)/4 см² ≈ 27.3 см²<br>
+                    <strong>4.1:</strong> 15 см, 20 см, 25 см
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">М</div>
+                    <div class="footer-info">
+                        <h4>Онлайн школа математики</h4>
+                        <p>Леся Казінова</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button id="backToTop" class="back-to-top-btn">
+        ↑
+    </button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        // Інтерактивний конструктор трикутників
+        function updateTriangle() {
+            const canvas = document.getElementById('triangleCanvas');
+            const ctx = canvas.getContext('2d');
+            const sideA = parseInt(document.getElementById('sideA').value);
+            const sideB = parseInt(document.getElementById('sideB').value);
+            const angleC = parseInt(document.getElementById('angleC').value);
+            
+            document.getElementById('sideAValue').textContent = sideA;
+            document.getElementById('sideBValue').textContent = sideB;
+            document.getElementById('angleCValue').textContent = angleC + '°';
+
+            // Очищаємо canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Координати для малювання
+            const startX = 50;
+            const startY = 250;
+            const angleRad = angleC * Math.PI / 180;
+            
+            // Координати точок
+            const A = { x: startX, y: startY };
+            const B = { x: startX + sideA, y: startY };
+            const C = {
+                x: startX + sideB * Math.cos(angleRad),
+                y: startY - sideB * Math.sin(angleRad)
+            };
+
+            // Малюємо трикутник
+            ctx.beginPath();
+            ctx.moveTo(A.x, A.y);
+            ctx.lineTo(B.x, B.y);
+            ctx.lineTo(C.x, C.y);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(102, 126, 234, 0.1)';
+            ctx.fill();
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Підписи сторін
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.fillText('a', (A.x + B.x) / 2, A.y + 20);
+            ctx.fillText('b', (A.x + C.x) / 2 - 10, (A.y + C.y) / 2);
+            ctx.fillText('c', (B.x + C.x) / 2 + 10, (B.y + C.y) / 2);
+
+            // Обчислюємо властивості
+            const sideC = Math.sqrt(
+                Math.pow(B.x - C.x, 2) + Math.pow(B.y - C.y, 2)
+            );
+            const p = (sideA + sideB + sideC) / 2;
+            const area = Math.sqrt(p * (p - sideA) * (p - sideB) * (p - sideC));
+            
+            document.getElementById('triangleProperties').innerHTML = `
+                <strong>Властивості трикутника:</strong><br>
+                • Сторона c: ${sideC.toFixed(1)}<br>
+                • Периметр: ${(sideA + sideB + sideC).toFixed(1)}<br>
+                • Площа: ${area.toFixed(1)}<br>
+                • Тип: ${getTriangleType(sideA, sideB, sideC)}
+            `;
+        }
+
+        function getTriangleType(a, b, c) {
+            if (a === b && b === c) return 'Рівносторонній';
+            if (a === b || b === c || a === c) return 'Рівнобедрений';
+            
+            const sides = [a, b, c].sort((x, y) => x - y);
+            if (Math.abs(sides[0]*sides[0] + sides[1]*sides[1] - sides[2]*sides[2]) < 0.1) {
+                return 'Прямокутний';
+            }
+            
+            return 'Різносторонній';
+        }
+
+        // Функція для розгортання/згортання розв'язків
+        function toggleSolution(number) {
+            const solution = document.getElementById('solution' + number);
+            const toggle = event.currentTarget.querySelector('.exercise-toggle');
+            
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                toggle.textContent = '▼';
+            } else {
+                solution.style.display = 'block';
+                toggle.textContent = '▲';
+            }
+        }
+
+        // Ініціалізація
+        document.addEventListener('DOMContentLoaded', function() {
+            // Сховати всі розв'язки
+            for (let i = 1; i <= 5; i++) {
+                const solution = document.getElementById('solution' + i);
+                if (solution) {
+                    solution.style.display = 'none';
+                }
+            }
+            
+            // Ініціалізувати трикутник
+            updateTriangle();
+            
+            // Кнопка "Наверх"
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            function toggleBackToTop() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            }
+            
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+            
+            backToTopBtn.addEventListener('click', scrollToTop);
+            window.addEventListener('scroll', toggleBackToTop);
+        });
+    </script>
+
+    <style>
+        .geometry-figure {
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .geometry-gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .geometry-item {
+            text-align: center;
+        }
+        
+        .homework-exercise {
+            background: var(--white);
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .homework-exercise:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .exercise-text {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .exercise-toggle {
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-solution {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 3px solid var(--success);
+            display: none;
+        }
+
+        .exercise-solution strong {
+            color: var(--success);
+        }
+        
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            z-index: 1000;
+        }
+        
+        .back-to-top-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+    </style>
+</body>
+</html>
